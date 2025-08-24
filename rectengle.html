@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>עמוד תצוגה</title>
+</head>
+<script src="functions.js"></script>
+<body>
+<h2>המשולש שלי</h2>
+<canvas id="myCanvas" width="800" height="800" style="border:1px solid black;text-align: center;"></canvas>
+
+<script>
+const points = JSON.parse(sessionStorage.getItem("Points")); 
+const canvas = document.getElementById("myCanvas");
+const ctx = canvas.getContext("2d");
+
+// חישוב הצלעות לפי  שיעורי הנקודות
+const a = destination(points[1].x, points[1].y, points[2].x, points[2].y);
+const b = destination(points[0].x, points[0].y, points[2].x, points[2].y); 
+const c = destination(points[0].x, points[0].y, points[1].x, points[1].y); 
+
+// חישוב הזוויות
+const angleA = AngleCalculation(b, c, a);
+const angleB = AngleCalculation(a, c, b);
+const angleC = AngleCalculation(a, b, c);
+
+// ציור המשולש על הקנבס
+ctx.beginPath();
+ctx.moveTo(points[0].x, points[0].y);
+ctx.lineTo(points[1].x, points[1].y);
+ctx.lineTo(points[2].x, points[2].y);
+ctx.closePath();
+
+
+ctx.strokeStyle = "black";
+ctx.stroke();
+
+ctx.fillStyle = "red";
+ctx.font = "16px Arial";
+ctx.fillText(angleA.toFixed(1) + "°", points[0].x + 10, points[0].y - 10);
+ctx.fillText(angleB.toFixed(1) + "°", points[1].x + 10, points[1].y - 10);
+ctx.fillText(angleC.toFixed(1) + "°", points[2].x + 10, points[2].y - 10);
+
+//פונקציה שמציירת קו מעוגל ליד כל זווית
+function drawArc(px, py) {
+    ctx.beginPath();
+    ctx.arc(px, py, 20, 0, Math.PI/2); 
+    ctx.strokeStyle = "black";
+    ctx.stroke();
+}
+
+//  מסמנים את הקודקודים ומציירים
+drawArc(points[0].x, points[0].y);
+drawArc(points[1].x, points[1].y);
+drawArc(points[2].x, points[2].y);
+</script>
+</body>
+</html>
+
+
+

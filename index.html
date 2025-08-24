@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>עמוד קלט </title>
+</head>
+<body style="text-align: center;">
+<h2>הכנס שיעורי נקודות המשולש</h2>
+<form id="triangleForm" >
+  <h3>נקודה 1:</h3>
+  X1: <input type="number" id="x1"><br>
+  Y1: <input type="number" id="y1"><br>
+
+  <h3>נקודה 2:</h3>
+  X2: <input type="number" id="x2"><br>
+  Y2: <input type="number" id="y2"><br>
+
+  <h3>נקודה 3:</h3>
+  X3: <input type="number" id="x3"><br>
+  Y3: <input type="number" id="y3"><br>
+
+  <button type="button" onclick="savePoints()">הצג משולש</button>
+</form>
+<script>
+  function savePoints() {
+    const points = [
+        {x: parseFloat(document.getElementById("x1").value), y: parseFloat(document.getElementById("y1").value)},
+        {x: parseFloat(document.getElementById("x2").value), y: parseFloat(document.getElementById("y2").value)},
+        {x: parseFloat(document.getElementById("x3").value), y: parseFloat(document.getElementById("y3").value)}
+    ];
+
+    // שמירת הנקודות ב-SESSIONSTORAGE
+    sessionStorage.setItem("Points", JSON.stringify(points));
+
+    //מעבר לעמוד תצוגה  
+    window.location.href = "rectengle.html";
+}
+</script>
+
+</body>
+</html>
